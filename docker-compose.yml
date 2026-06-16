@@ -1,0 +1,9 @@
+services:
+  pdf-decrypt:
+    build: .
+    ports:
+      - "${PORT:-8080}:${PORT:-8080}"
+    environment:
+      - PORT=${PORT:-8080}
+      - GIN_MODE=release
+    restart: unless-stopped
